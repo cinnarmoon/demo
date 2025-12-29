@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑房东信息</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background-color: #f5f7fa; }
+        .form-box { background: white; padding: 30px; max-width: 500px; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+
+        .btn-block { width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        .btn-block:hover { background-color: #218838; }
+
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #6c757d; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <!-- 根据 ownerId 是否为空，动态显示标题 -->
+    <h2 th:text="${owner.ownerId == null ? '➕ 新增房东' : '✏️ 编辑房东'}"></h2>
+
+    <!-- 表单绑定 object -->
+    <form action="/owner/save" method="post" th:object="${owner}">
+
+        <!-- 【重要】隐藏域：存放ID。修改时必须传回ID，否则会变成新增 -->
+        <input type="hidden" th:field="*{ownerId}">
+
+        <div class="form-group">
+            <label>房东姓名：</label>
+            <input type="text" th:field="*{name}" placeholder="请输入姓名" required>
+        </div>
+
+        <div class="form-group">
+            <label>联系电话：</label>
+            <input type="text" th:field="*{phone}" placeholder="请输入电话号码" required>
+        </div>
+
+        <button type="submit" class="btn-block">保存信息</button>
+    </form>
+
+    <a href="/owner/list" class="back-link">放弃并返回</a>
+</div>
+
+</body>
+</html>

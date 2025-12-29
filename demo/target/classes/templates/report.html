@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>统计报表</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { width: 60%; margin: 20px auto; border-collapse: collapse; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #6c757d; color: white; }
+        .back-link { display: block; text-align: center; margin-bottom: 20px; color: #007bff; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<a href="/" class="back-link">← 返回首页</a>
+<h2 style="text-align: center;">📊 各户型出租统计表</h2>
+
+<div th:if="${#lists.isEmpty(stats)}" style="text-align: center; color: #666;">
+    <p>当前没有已出租的房屋数据。</p>
+</div>
+
+<table th:if="${not #lists.isEmpty(stats)}">
+    <thead>
+    <tr>
+        <th>户型名称</th>
+        <th>已出租数量</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- 遍历后端传来的 stats 列表 (调用存储过程的结果) -->
+    <tr th:each="s : ${stats}">
+        <!-- 这里的 key 对应 Java 中 SQL 查询使用的列名/别名 -->
+        <td th:text="${s['type_name']}"></td>
+        <td th:text="${s['num']}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

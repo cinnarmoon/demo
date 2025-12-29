@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>办理租赁</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background-color: #f9f9f9; }
+        form { background: white; padding: 30px; max-width: 500px; margin: 0 auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background-color: #218838; }
+        .back-link { display: block; text-align: center; margin-bottom: 20px; color: #666; }
+    </style>
+</head>
+<body>
+
+<a href="/" class="back-link">← 返回首页</a>
+
+<form action="/rent/submit" method="post">
+    <h2 style="text-align: center;">📝 租赁登记</h2>
+
+    <div class="form-group">
+        <label>房屋ID (House ID):</label>
+        <input type="number" name="houseId" placeholder="请输入房屋ID (例如: 1)" required>
+    </div>
+
+    <div class="form-group">
+        <label>租客ID (User ID):</label>
+        <input type="number" name="userId" placeholder="请输入租客ID (例如: 1)" required>
+    </div>
+
+    <div class="form-group">
+        <label>出租日期 (Rent Date):</label>
+        <input type="date" name="rentDate" required>
+    </div>
+
+    <div class="form-group">
+        <label>预计归还 (Return Date):</label>
+        <input type="date" name="returnDate" required>
+    </div>
+
+    <button type="submit">提交登记</button>
+</form>
+
+</body>
+</html>

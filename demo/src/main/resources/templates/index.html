@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>二手房中介系统 - 首页</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; text-align: center; background-color: #f0f2f5; }
+        .menu-box { background: white; max-width: 800px; margin: 0 auto; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+        h1 { color: #333; margin-bottom: 30px; }
+        hr { border: 0; border-top: 1px solid #eee; margin: 20px 0; }
+
+        /* 分组标题 */
+        .section-title { text-align: left; font-size: 18px; color: #666; margin-top: 20px; margin-bottom: 10px; font-weight: bold; border-left: 4px solid #007bff; padding-left: 10px; }
+
+        /* 按钮容器 grid 布局 */
+        .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
+
+        /* 按钮样式 */
+        .btn { display: block; padding: 20px; text-decoration: none; color: white; border-radius: 8px; font-size: 16px; transition: transform 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn:hover { transform: translateY(-3px); opacity: 0.9; }
+
+        /* 不同颜色的按钮 */
+        .btn-blue { background-color: #007bff; }
+        .btn-green { background-color: #28a745; }
+        .btn-cyan { background-color: #17a2b8; }
+        .btn-orange { background-color: #fd7e14; }
+        .btn-purple { background-color: #6f42c1; }
+        .btn-dark { background-color: #343a40; }
+
+        .icon { font-size: 24px; display: block; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="menu-box">
+    <h1>🏠 二手房中介管理系统</h1>
+
+    <!-- 第一组：基础数据管理 -->
+    <div class="section-title">基础数据管理</div>
+    <div class="btn-grid">
+        <a href="/house/list" class="btn btn-blue">
+            <span class="icon">📂</span> 房源管理
+        </a>
+        <a href="/owner/list" class="btn btn-green">
+            <span class="icon">👥</span> 房东管理
+        </a>
+        <a href="/user/list" class="btn btn-cyan">
+            <span class="icon">👤</span> 租客管理
+        </a>
+    </div>
+
+    <hr>
+
+    <!-- 第二组：业务办理 -->
+    <div class="section-title">业务办理</div>
+    <div class="btn-grid">
+        <!-- 租赁登记 -->
+        <a href="/rent/form" class="btn btn-orange">
+            <span class="icon">📝</span> 租赁登记
+        </a>
+        <!-- 【新增】租赁列表 -->
+        <a href="/rent/list" class="btn btn-orange" style="background-color: #e06c00;">
+            <span class="icon">📋</span> 租赁记录
+        </a>
+
+        <!-- 收费录入 -->
+        <a href="/charge/form" class="btn btn-purple">
+            <span class="icon">➕</span> 收费录入
+        </a>
+        <!-- 收费列表 -->
+        <a href="/charge/list" class="btn btn-dark">
+            <span class="icon">🧾</span> 收费明细
+        </a>
+    </div>
+
+    <!-- 第三组：报表查询 -->
+    <div class="section-title">统计分析</div>
+    <div class="btn-grid">
+        <a href="/stats/view" class="btn btn-dark">
+            <span class="icon">📊</span> 统计报表
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑房源</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background-color: #f5f7fa; }
+        .form-box { background: white; padding: 30px; max-width: 600px; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+        h2 { text-align: center; color: #333; margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+
+        /* 输入框和下拉框样式 */
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        input:focus, select:focus { border-color: #007bff; outline: none; }
+
+        .btn-block { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+        .btn-block:hover { background-color: #0056b3; }
+
+        .back-link { display: block; text-align: center; margin-top: 20px; color: #6c757d; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2 th:text="${house.houseId == null ? '🏠 新增房源' : '✏️ 编辑房源'}"></h2>
+
+    <form action="/house/save" method="post" th:object="${house}">
+
+        <!-- 隐藏ID -->
+        <input type="hidden" th:field="*{houseId}">
+
+        <div class="form-group">
+            <label>房屋名称/门牌号：</label>
+            <input type="text" th:field="*{name}" placeholder="例如：幸福小区 1-101" required>
+        </div>
+
+        <div class="form-group">
+            <label>所属房东：</label>
+            <select th:field="*{ownerId}" required>
+                <option value="" disabled selected>-- 请选择房东 --</option>
+                <!-- 遍历 controller 传过来的 owners 列表 -->
+                <option th:each="o : ${owners}"
+                        th:value="${o.ownerId}"
+                        th:text="${o.name + ' (' + o.phone + ')'}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>房屋户型：</label>
+            <select th:field="*{typeId}" required>
+                <option value="" disabled selected>-- 请选择户型 --</option>
+                <!-- 遍历 controller 传过来的 types 列表 -->
+                <option th:each="t : ${types}"
+                        th:value="${t.typeId}"
+                        th:text="${t.typeName + ' (' + t.description + ')'}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>详细地址：</label>
+            <input type="text" th:field="*{address}" placeholder="请输入详细地址" required>
+        </div>
+
+        <div class="form-group">
+            <label>当前状态：</label>
+            <select th:field="*{status}">
+                <option value="未租">未租 (Green)</option>
+                <option value="已租">已租 (Red)</option>
+            </select>
+            <small style="color: #999;">* 通常状态由“租赁登记”自动管理，此处仅用于人工修正。</small>
+        </div>
+
+        <button type="submit" class="btn-block">保存房源信息</button>
+    </form>
+
+    <a href="/house/list" class="back-link">放弃并返回列表</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>租客管理</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f5f7fa; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+        h2 { color: #333; border-bottom: 2px solid #17a2b8; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+        /* 按钮样式 */
+        .btn { padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 14px; color: white; display: inline-block; border: none; cursor: pointer; }
+        .btn-primary { background-color: #007bff; }
+        .btn-success { background-color: #28a745; }
+        .btn-warning { background-color: #ffc107; color: black; }
+        .btn-danger { background-color: #dc3545; }
+        .btn-gray { background-color: #6c757d; }
+        .btn:hover { opacity: 0.9; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #17a2b8; color: white; } /* 使用青色区分租客模块 */
+        tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" class="btn btn-gray">← 返回首页</a>
+
+    <h2>
+        👤 租客列表
+        <a href="/user/add" class="btn btn-success">+ 新增租客</a>
+    </h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>租客姓名</th>
+            <th>联系电话</th>
+            <th style="width: 150px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.userId}"></td>
+            <td th:text="${u.name}"></td>
+            <td th:text="${u.phone}"></td>
+            <td>
+                <!-- 编辑按钮 -->
+                <a th:href="@{/user/edit/{id}(id=${u.userId})}" class="btn btn-warning">编辑</a>
+
+                <!-- 删除按钮 -->
+                <a th:href="@{/user/delete/{id}(id=${u.userId})}"
+                   class="btn btn-danger"
+                   onclick="return confirm('确定要删除这位租客吗？如果他有正在进行的租赁记录可能会失败。');">删除</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

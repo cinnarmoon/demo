@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>房源管理</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f5f7fa; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+        h2 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+        /* 按钮通用样式 */
+        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 13px; color: white; display: inline-block; border: none; cursor: pointer; transition: 0.2s; }
+        .btn-primary { background-color: #007bff; }
+        .btn-success { background-color: #28a745; font-size: 15px; padding: 8px 15px; } /* 新增按钮大一点 */
+        .btn-warning { background-color: #ffc107; color: black; }
+        .btn-danger { background-color: #dc3545; }
+        .btn-gray { background-color: #6c757d; }
+        .btn:hover { opacity: 0.85; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; font-weight: 600; }
+        tr:hover { background-color: #f1f1f1; }
+
+        .badge { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; color: white; }
+        .badge-green { background-color: #28a745; }
+        .badge-red { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" class="btn btn-gray">← 返回首页</a>
+
+    <h2>
+        📂 房源列表
+        <a href="/house/add" class="btn btn-success">+ 新增房源</a>
+    </h2>
+    <!-- 【新增】搜索表单 -->
+    <div style="margin: 20px 0; display: flex; gap: 10px;">
+        <form action="/house/list" method="get" style="display: flex; gap: 10px; width: 100%;">
+            <!-- 输入框：th:value 确保搜索后文字不消失 -->
+            <input type="text" name="keyword" th:value="${keyword}"
+                   placeholder="🔍 输入房屋名称、房东或状态..."
+                   style="padding: 8px; width: 300px; border: 1px solid #ccc; border-radius: 4px;">
+
+            <button type="submit" class="btn btn-primary">搜索</button>
+
+            <!-- 重置按钮：点击直接跳回 /house/list (清空条件) -->
+            <a href="/house/list" class="btn btn-gray" style="line-height: 1.5;">重置</a>
+        </form>
+    </div>
+    <div th:if="${#lists.isEmpty(houses)}" style="text-align: center; padding: 20px; color: #999;">
+        <p>暂无数据，请点击右上角新增。</p>
+    </div>
+
+    <table th:if="${not #lists.isEmpty(houses)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>房屋名称</th>
+            <th>房东</th>
+            <th>户型</th>
+            <th>状态</th>
+            <th style="width: 150px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="h : ${houses}">
+            <!-- 对应 SQL 视图的列名 -->
+            <td th:text="${h['house_id']}"></td>
+            <td th:text="${h['house_name']}"></td>
+            <td th:text="${h['owner_name']}"></td>
+            <td th:text="${h['type_name']}"></td>
+            <td>
+                <span th:class="${h['status'] == '已租' ? 'badge badge-red' : 'badge badge-green'}"
+                      th:text="${h['status']}">
+                </span>
+            </td>
+            <td>
+                <!-- 编辑按钮 -->
+                <a th:href="@{/house/edit/{id}(id=${h['house_id']})}" class="btn btn-warning">编辑</a>
+
+                <!-- 删除按钮 -->
+                <a th:href="@{/house/delete/{id}(id=${h['house_id']})}"
+                   class="btn btn-danger"
+                   onclick="return confirm('⚠️ 确定要删除该房源吗？\n如果该房屋有租赁记录，删除可能会失败。');">删除</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

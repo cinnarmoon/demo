@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>租赁记录列表</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f5f7fa; }
+        .container { max-width: 1100px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+        h2 { color: #333; border-bottom: 2px solid #fd7e14; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+        /* 按钮样式 */
+        .btn { padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 14px; color: white; display: inline-block; transition: 0.2s; }
+        .btn-gray { background-color: #6c757d; }
+        .btn-orange { background-color: #fd7e14; }
+        .btn:hover { opacity: 0.9; }
+
+        /* 表格样式 */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #fd7e14; color: white; font-weight: 600; } /* 橙色表头 */
+        tr:hover { background-color: #f1f1f1; }
+
+        .status-tag { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .not-returned { color: #dc3545; background-color: #ffe6e6; }
+        .returned { color: #28a745; background-color: #e6fffa; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" class="btn btn-gray">← 返回首页</a>
+
+    <h2>
+        📝 租赁记录明细
+        <a href="/rent/form" class="btn btn-orange">+ 新增租赁</a>
+    </h2>
+
+    <div th:if="${#lists.isEmpty(records)}" style="text-align: center; padding: 40px; color: #999;">
+        <p>暂无租赁记录。</p>
+    </div>
+
+    <table th:if="${not #lists.isEmpty(records)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>房屋名称</th>
+            <th>租客姓名</th>
+            <th>租客电话</th>
+            <th>起租日期</th>
+            <th>预计归还</th>
+            <th>实际归还</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${records}">
+            <!-- 对应 SQL 视图 view_rent_detail 的列名 -->
+            <td th:text="${r['record_id']}"></td>
+            <td th:text="${r['house_name']}"></td>
+            <td th:text="${r['user_name']}"></td>
+            <td th:text="${r['user_phone']}"></td>
+            <td th:text="${r['rent_date']}"></td>
+
+            <!-- 别名 plan_return_date -->
+            <td th:text="${r['plan_return_date']}"></td>
+
+            <td>
+                <!-- Thymeleaf 判断：如果实际归还日期为空，显示未归还 -->
+                <span th:if="${r['actual_return_date'] == null}" class="status-tag not-returned">未归还</span>
+                <span th:if="${r['actual_return_date'] != null}"
+                      th:text="${r['actual_return_date']}" class="status-tag returned"></span>
+            </td>
+            <!-- 【新增】操作按钮列 -->
+            <td>
+                <!-- 只有“未归还” (null) 的记录才显示退房按钮 -->
+                <a th:if="${r['actual_return_date'] == null}"
+                   th:href="@{/rent/return/{id}(id=${r['record_id']})}"
+                   class="btn btn-orange"
+                   style="font-size: 12px; padding: 5px 10px;"
+                   onclick="return confirm('确认该租客已办理退房手续？\n操作后房屋状态将恢复为[未租]。');">
+                    🔙 退房
+                </a>
+
+                <!-- 如果已归还，显示已完成 -->
+                <span th:if="${r['actual_return_date'] != null}" style="color: #999; font-size: 12px;">已结单</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
